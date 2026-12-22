@@ -1,0 +1,123 @@
+{
+  "_meta": {
+    "disclaimer": "General guidance only. Confirm the disease and any spray with your local KVK or agriculture officer. Use only products approved for the crop, and follow the label for dose, protective gear and the waiting period before harvest.",
+    "review_status": "Draft: general plant-health guidance, not yet checked against a specific ICAR/KVK source."
+  },
+  "Potato___Early_blight": {
+    "name": "Early blight (Potato)",
+    "cause": "Fungus (Alternaria solani)",
+    "symptoms": "Dark brown spots with rings like a target, often with a yellow edge. Older, lower leaves are affected first.",
+    "spread": "Spores spread by wind and rain splash, and survive in old crop debris. Warm weather with wet leaves, and weak or ageing plants, make it worse.",
+    "organic": ["Remove badly spotted lower leaves and destroy them away from the field.", "Water at the base of the plant, in the morning, so leaves dry quickly.", "A Trichoderma or Bacillus subtilis product can help if used early; it protects healthy leaves but does not cure spots."],
+    "chemical": ["Protective fungicides: mancozeb or chlorothalonil, started when the first spots appear.", "If it keeps spreading: azoxystrobin or difenoconazole. Do not use the same fungicide group again and again."],
+    "prevention": ["Use healthy, certified seed tubers.", "Do not grow potato, tomato, brinjal or chilli in the same field for 2 to 3 years.", "Give balanced fertiliser and regular water; weak plants suffer more.", "Clear crop debris after harvest."]
+  },
+  "Potato___Late_blight": {
+    "name": "Late blight (Potato)",
+    "cause": "Water mould (Phytophthora infestans)",
+    "symptoms": "Water-soaked, dark green to brown patches, often starting at leaf tips or edges. In humid weather, white growth appears on the underside of the leaf.",
+    "spread": "Spreads very fast by wind and rain in cool, wet or foggy weather. It also survives in infected tubers. A field can be lost within days.",
+    "organic": ["Act today: remove infected plants, seal them in a bag, and bury or destroy them away from the field.", "Stop overhead watering and keep the leaves dry.", "Copper-based sprays can protect healthy leaves, but they do not cure infected ones."],
+    "chemical": ["Before or at first signs: a protective fungicide such as mancozeb or chlorothalonil.", "Once it is present: cymoxanil + mancozeb or dimethomorph + mancozeb. Change the fungicide group between sprays.", "Contact your KVK quickly, because resistance to metalaxyl is common."],
+    "prevention": ["Plant certified, disease-free seed tubers and a resistant variety suited to your area.", "Follow local late blight forecasts and warnings.", "Earth up well so tubers stay covered.", "Destroy leftover tubers and self-grown potato plants."]
+  },
+  "Potato___healthy": {
+    "name": "Healthy leaf (Potato)",
+    "cause": "",
+    "symptoms": "Even green colour with no spots, mould or curling.",
+    "spread": "",
+    "organic": [],
+    "chemical": [],
+    "prevention": ["Check the plants at least twice a week, including the underside of leaves.", "Water at the base and avoid waterlogging.", "Earth up the plants and give balanced fertiliser.", "Do not spray fungicide without a reason; watch the local late blight forecast."]
+  },
+  "Tomato___Bacterial_spot": {
+    "name": "Bacterial spot (Tomato)",
+    "cause": "Bacteria (Xanthomonas species)",
+    "symptoms": "Small, dark, water-soaked spots on leaves, sometimes with a yellow edge. Leaves turn yellow and drop. Fruit may have small, rough, raised spots.",
+    "spread": "Spreads by infected seed and seedlings, rain splash, tools and hands. Warm, wet weather makes it worse.",
+    "organic": ["Remove badly infected leaves or plants when they are dry, and destroy them.", "Do not work among wet plants; clean hands and tools often.", "Copper-based sprays can slow the spread but do not cure infected leaves."],
+    "chemical": ["Copper oxychloride or copper hydroxide, used as protection early on. Some bacteria are resistant to copper.", "Ordinary fungicides do not cure a bacterial disease. Do not use antibiotics on the crop."],
+    "prevention": ["Use certified seed and healthy seedlings.", "Use drip or base watering instead of overhead watering.", "Do not grow tomato or chilli in the same place for 2 to 3 years.", "Clear crop debris and self-grown tomato plants."]
+  },
+  "Tomato___Early_blight": {
+    "name": "Early blight (Tomato)",
+    "cause": "Fungus (Alternaria species)",
+    "symptoms": "Brown spots with rings like a target and yellowing around them. Lower leaves are affected first; stems and the stalk end of fruit can also be affected.",
+    "spread": "Spores spread by wind, rain splash and tools, and survive in crop debris and seed. Warm weather with wet leaves makes it worse.",
+    "organic": ["Remove spotted lower leaves and destroy them away from the field.", "Water at the base and put mulch on the soil to stop splash.", "A Trichoderma or Bacillus subtilis product can help if used early; it does not cure existing spots."],
+    "chemical": ["Protective fungicides: mancozeb or chlorothalonil, started at the first spots.", "If it keeps spreading: azoxystrobin or difenoconazole. Change the fungicide group between sprays."],
+    "prevention": ["Stake the plants and leave space for air to move.", "Do not grow tomato, potato, brinjal or chilli in the same place for 2 to 3 years.", "Use healthy seed and seedlings.", "Clear crop debris after harvest."]
+  },
+  "Tomato___Late_blight": {
+    "name": "Late blight (Tomato)",
+    "cause": "Water mould (Phytophthora infestans)",
+    "symptoms": "Large, greasy-looking, dark green to brown patches on leaves. White growth may appear underneath in humid weather. Stems turn brown and fruit gets firm brown patches.",
+    "spread": "Spreads very fast by wind and rain in cool, wet or foggy weather, including from nearby potato fields.",
+    "organic": ["Act today: remove infected plants, seal them in a bag, and bury or destroy them away from the field.", "Stop overhead watering and keep the leaves dry.", "Copper-based sprays can protect healthy leaves, but they do not cure infected ones."],
+    "chemical": ["Before or at first signs: a protective fungicide such as mancozeb or chlorothalonil.", "Once it is present: cymoxanil + mancozeb or dimethomorph + mancozeb. Change the fungicide group between sprays.", "Contact your KVK quickly, because resistance to metalaxyl is common."],
+    "prevention": ["Do not plant tomato next to potato.", "Space and stake the plants so leaves dry quickly.", "Choose a resistant variety where available.", "Destroy self-grown potato and tomato plants."]
+  },
+  "Tomato___Leaf_Mold": {
+    "name": "Leaf mold (Tomato)",
+    "cause": "Fungus (Passalora fulva)",
+    "symptoms": "Pale green to yellow patches on the upper side of the leaf, with olive-green to brown velvety mould underneath.",
+    "spread": "Spores spread by air, tools and clothes. It is common in polyhouses and crowded crops with high humidity.",
+    "organic": ["Lower the humidity: open vents, space the plants and remove some lower leaves.", "Remove infected leaves gently and destroy them.", "Water at the base, in the morning."],
+    "chemical": ["Protective fungicides such as chlorothalonil or mancozeb, covering the underside of the leaves too.", "If it keeps spreading: ask your KVK about difenoconazole or azoxystrobin. Change the fungicide group between sprays."],
+    "prevention": ["Choose a resistant variety, especially for polyhouses.", "Keep good air flow and avoid wet leaves at night.", "Clean the polyhouse, stakes and tools between crops."]
+  },
+  "Tomato___Septoria_leaf_spot": {
+    "name": "Septoria leaf spot (Tomato)",
+    "cause": "Fungus (Septoria lycopersici)",
+    "symptoms": "Many small round spots with a grey centre and dark edge, often with tiny black dots inside. It starts on the lower leaves.",
+    "spread": "Spreads by rain splash, overhead watering, tools and hands. It survives in crop debris and on related weeds.",
+    "organic": ["Remove spotted lower leaves when they are dry, and destroy them.", "Put mulch on the soil and water at the base to stop splash.", "Copper-based sprays can protect healthy leaves if used early."],
+    "chemical": ["Protective fungicides: mancozeb or chlorothalonil, started at the first spots.", "If it keeps spreading: ask your KVK about azoxystrobin or difenoconazole. Change the fungicide group between sprays."],
+    "prevention": ["Do not grow tomato in the same place for 2 to 3 years.", "Stake the plants and keep the lower leaves off the soil.", "Remove weeds and crop debris.", "Do not work among wet plants."]
+  },
+  "Tomato___Spider_mites Two-spotted_spider_mite": {
+    "name": "Spider mites (Tomato)",
+    "cause": "Tiny mites (Tetranychus urticae), a pest and not a disease",
+    "symptoms": "Fine pale or yellow dots on leaves, then a bronze, dry look. Tiny moving mites and fine webbing can be seen under the leaf.",
+    "spread": "Mites move by wind, clothes, tools and touching plants. They multiply very fast in hot, dry, dusty weather.",
+    "organic": ["Spray a strong jet of water on the underside of the leaves, in the morning.", "Use neem oil or insecticidal soap, covering the underside of the leaves. Do not spray in strong sun; test a few leaves first.", "Remove badly infested leaves. Protect helpful insects and predatory mites."],
+    "chemical": ["Use a mite killer (acaricide) such as spiromesifen or fenazaquin only if mites keep increasing. Change the group between sprays.", "Avoid pyrethroid insecticides: they kill the mites' natural enemies and can make the problem worse."],
+    "prevention": ["Check the underside of leaves often in hot, dry weather.", "Water regularly so plants are not stressed, and keep dust down.", "Remove weeds around the field.", "Check new seedlings before planting."]
+  },
+  "Tomato___Target_Spot": {
+    "name": "Target spot (Tomato)",
+    "cause": "Fungus (Corynespora cassiicola)",
+    "symptoms": "Small dark spots that grow into brown patches with light centres and faint rings. Fruit may have sunken spots. It is easily confused with early blight.",
+    "spread": "Spores spread by wind and rain splash, and survive in crop debris. Warm, humid weather and crowded plants make it worse.",
+    "organic": ["Remove infected lower leaves and destroy them.", "Improve air flow by staking and light pruning.", "Water at the base, in the morning."],
+    "chemical": ["Protective fungicides: chlorothalonil or mancozeb, started at the first spots.", "If it keeps spreading: ask your KVK about azoxystrobin or difenoconazole. Change the fungicide group between sprays."],
+    "prevention": ["Leave enough space between plants.", "Rotate with crops that are not related to tomato.", "Clear crop debris after harvest.", "Avoid too much nitrogen fertiliser."]
+  },
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+    "name": "Yellow leaf curl virus (Tomato)",
+    "cause": "Virus carried by whiteflies",
+    "symptoms": "Leaves curl upwards, stay small and turn yellow at the edges. The plant is stunted, and flowers drop so there is little fruit.",
+    "spread": "Whiteflies carry it from plant to plant. It does not spread by touch.",
+    "organic": ["There is no cure. Pull out infected plants early, seal them in a bag and destroy them.", "Put up yellow sticky traps to watch and reduce whiteflies.", "Use neem oil or insecticidal soap on the underside of leaves against whiteflies."],
+    "chemical": ["No chemical cures the virus. Sprays only reduce whiteflies.", "If there are many whiteflies: ask your KVK about a suitable insecticide, change the group between sprays, and do not spray when bees are visiting flowers."],
+    "prevention": ["Choose a resistant or tolerant variety.", "Raise seedlings under fine insect-proof net.", "Remove weeds and old tomato plants before planting.", "Reflective mulch can help keep whiteflies away."]
+  },
+  "Tomato___Tomato_mosaic_virus": {
+    "name": "Tomato mosaic virus (Tomato)",
+    "cause": "Virus (ToMV) spread by touch",
+    "symptoms": "Light and dark green mosaic pattern on leaves. Leaves may be narrow, wrinkled or fern-like, and growth is poor.",
+    "spread": "Spreads very easily by hands, tools, clothes, infected seed and plant debris.",
+    "organic": ["There is no cure. Remove infected plants, seal them in a bag and destroy them.", "Wash hands with soap and clean tools before touching healthy plants.", "Do not use tobacco near the plants, and wash your hands after using it."],
+    "chemical": ["No chemical cures this virus. Do not waste money on fungicide or insecticide for it."],
+    "prevention": ["Use certified virus-free seed and a resistant variety.", "Handle healthy plants first and suspicious plants last.", "Clean stakes, trays and tools between crops.", "Remove old roots and crop debris."]
+  },
+  "Tomato___healthy": {
+    "name": "Healthy leaf (Tomato)",
+    "cause": "",
+    "symptoms": "Even green colour with no spots, mould or curling.",
+    "spread": "",
+    "organic": [],
+    "chemical": [],
+    "prevention": ["Check the plants at least twice a week, including the underside of leaves.", "Water at the base, in the morning.", "Stake the plants and leave space for air to move.", "Give balanced fertiliser, and do not spray without a reason."]
+  }
+}

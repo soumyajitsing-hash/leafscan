@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-22 — Treatment files restored in git
+- **Problem:** `data/` in `.gitignore` also matched `backend/data/`, so `treatments*.json` never reached GitHub and a fresh clone could not start.
+- **Done:** ignore rule is now `/data/` (dataset folder only). The original files were not available, so all 13 entries were **rewritten** in English, Hindi and Bengali.
+- **To check:** the new text is a draft (see `review_status` in each file). Someone must check it against an ICAR/KVK source, and a Hindi and a Bengali speaker must read the translations. If the original files turn up, compare them with these.
+
+---
+
 ## 2026-12-20 — App switched to the field-trained model
 - **Done:** server and offline model now use `mobilenetv3_field` (D-026). Re-exported for offline use, rebuilt, retested: phone and server agree on the 13 test leaves; offline mode still works.
 - **Note:** on lab photos it is a bit less sure of itself (more "not sure" answers); that is expected.
