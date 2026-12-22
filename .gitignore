@@ -1,0 +1,16 @@
+.venv/
+data/
+__pycache__/
+*.pyc
+models/*/model.keras
+!models/mobilenetv3/model.keras
+!models/mobilenetv3_field/model.keras
+models/*.log
+frontend/node_modules/
+frontend/dist/
+frontend/public/ort/
+frontend/public/data/
+frontend/public/model/model.onnx
+models/*/web/
+field_photos/*/
+models/*/field_*/predictions.csv

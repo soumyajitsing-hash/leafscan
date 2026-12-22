@@ -1,0 +1,12 @@
+{
+  "dataset": "plantdoc_test",
+  "model": "mobilenetv3",
+  "n_photos": 85,
+  "n_classes": 10,
+  "accuracy_all": 0.2235,
+  "top3_accuracy": 0.5059,
+  "macro_f1": 0.1773,
+  "answered_share": 0.8353,
+  "accuracy_when_answered": 0.2254,
+  "lab_test_accuracy": 0.9421
+}

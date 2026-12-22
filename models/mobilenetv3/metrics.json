@@ -1,0 +1,26 @@
+{
+  "arch": "mobilenetv3",
+  "test_accuracy": 0.9421,
+  "macro_precision": 0.9417,
+  "macro_recall": 0.9465,
+  "macro_f1": 0.9435,
+  "params_millions": 3.01,
+  "model_size_mb": 12.7,
+  "cpu_ms_per_image": 185.5,
+  "n_test_images": 1071,
+  "classes": [
+    "Potato___Early_blight",
+    "Potato___Late_blight",
+    "Potato___healthy",
+    "Tomato___Bacterial_spot",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Tomato___Leaf_Mold",
+    "Tomato___Septoria_leaf_spot",
+    "Tomato___Spider_mites Two-spotted_spider_mite",
+    "Tomato___Target_Spot",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "Tomato___Tomato_mosaic_virus",
+    "Tomato___healthy"
+  ]
+}
