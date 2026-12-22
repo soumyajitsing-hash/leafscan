@@ -10,7 +10,6 @@ frontend/node_modules/
 frontend/dist/
 frontend/public/ort/
 frontend/public/data/
-frontend/public/model/model.onnx
 models/*/web/
 field_photos/*/
 models/*/field_*/predictions.csv

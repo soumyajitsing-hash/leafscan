@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-22 — Offline model added to git
+- **Problem:** `frontend/public/model/model.onnx` was ignored by git, so offline mode did not work in a fresh clone.
+- **Done:** exported `mobilenetv3_field` again and committed it (12 MB). On the 1,071 test photos it scores 91.8%, the same as the Keras model.
+- **Remember:** after retraining the app model, run `ml/export_web.py` and commit the new file, or phone and server will disagree.
+
+---
+
 ## 2026-12-22 — Treatment files restored in git
 - **Problem:** `data/` in `.gitignore` also matched `backend/data/`, so `treatments*.json` never reached GitHub and a fresh clone could not start.
 - **Done:** ignore rule is now `/data/` (dataset folder only). The original files were not available, so all 13 entries were **rewritten** in English, Hindi and Bengali.

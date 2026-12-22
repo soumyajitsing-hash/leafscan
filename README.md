@@ -61,7 +61,8 @@ Train (skip: both trained models are included in `models/`):
 ```
 (PlantDoc download: see `docs/field_study.md`.)
 
-Export the model for offline use (writes `frontend/public/model/`):
+Export the model for offline use (skip: `frontend/public/model/model.onnx` is included; run this again and commit the
+new file whenever you retrain the app model. It needs the dataset split from above):
 ```bash
 .venv/bin/pip install onnx onnxruntime tf2onnx
 .venv/bin/python ml/export_web.py
