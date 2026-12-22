@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { LANGS, cropName, strings } from './i18n.js'
 import { loadModel, predictOnDevice } from './ondevice.js'
 import Chat from './Chat.jsx'
-import { DEMO, asset } from './config.js'
+import { DEMO, NO_SERVER, asset } from './config.js'
 
 const pct = (x) => (x > 0 && x < 0.005 ? '<1%' : `${Math.round(x * 100)}%`)
 const saved = (k, d) => { try { return localStorage.getItem(k) || d } catch { return d } }
@@ -18,7 +18,7 @@ const SAMPLES = [
 
 export default function App() {
   const [lang, setLang] = useState(() => saved('lang', 'en'))
-  const [mode, setMode] = useState(() => (DEMO ? 'device' : saved('mode', 'auto'))) // auto | device
+  const [mode, setMode] = useState(() => (NO_SERVER ? 'device' : saved('mode', 'auto'))) // auto | device
   const [file, setFile] = useState(null)
   const [preview, setPreview] = useState(null)
   const [state, setState] = useState('idle') // idle | loading | done | error
@@ -31,7 +31,7 @@ export default function App() {
   const t = strings(lang)
 
   useEffect(() => { store('lang', lang); document.documentElement.lang = lang }, [lang])
-  useEffect(() => { if (!DEMO) store('mode', mode) }, [mode])
+  useEffect(() => { if (!NO_SERVER) store('mode', mode) }, [mode])
   useEffect(() => () => preview && URL.revokeObjectURL(preview), [preview])
 
   // get the on-device model ready in the background
@@ -174,8 +174,8 @@ export default function App() {
         <input ref={uploadRef} type="file" accept="image/*" hidden onChange={pick} />
 
         <div className="settings">
-          {!DEMO && <span>{t.mode}:</span>}
-          {!DEMO && (
+          {!NO_SERVER && <span>{t.mode}:</span>}
+          {!NO_SERVER && (
             <div className="seg" role="group" aria-label={t.mode}>
             <button className={mode === 'auto' ? 'on' : ''} aria-pressed={mode === 'auto'} onClick={() => setMode('auto')}>{t.auto}</button>
             <button className={mode === 'device' ? 'on' : ''} aria-pressed={mode === 'device'} onClick={() => setMode('device')}
@@ -317,7 +317,7 @@ function Result({ r, t, lang, tr }) {
         <p className="muted">{t.confidence} {pct(r.confidence)}</p>
       </section>
 
-      {r.offline && <p className="offline-note">{DEMO ? t.demoResult : t.offlineResult}</p>}
+      {r.offline && <p className="offline-note">{DEMO ? t.demoResult : NO_SERVER ? t.noServerResult : t.offlineResult}</p>}
 
       {sev && !r.is_healthy && (
         <section className="card">
@@ -345,7 +345,8 @@ function Result({ r, t, lang, tr }) {
         </section>
       )}
 
-      {DEMO ? <p className="offline-note">{t.chatDemo}</p> : <Chat r={r} t={t} lang={lang} />}
+      {DEMO && <p className="offline-note">{t.chatDemo}</p>}
+      {!NO_SERVER && <Chat r={r} t={t} lang={lang} />}
 
       <section className="card">
         <h3>{t.others}</h3>

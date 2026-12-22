@@ -76,6 +76,11 @@ cd frontend && npm install && npm run build && cd ..
 Open http://localhost:8000. On a phone on the same Wi-Fi, open `http://<laptop-ip>:8000`.
 (Installing it as an app on the phone needs HTTPS, e.g. once it is hosted.)
 
+## Put it online (Vercel)
+Vercel hosts the web app only; the model runs in the browser. Import the repository, set **Root Directory** to
+`frontend` and deploy (`frontend/vercel.json` holds the other settings). Camera, treatment advice, all three languages
+and offline mode work. The heatmap, severity estimate and chatbot need the Python server, so they are left out.
+
 ## Chatbot (AI assistant)
 The "Ask about this" box calls Claude through the server. Give the server credentials before starting it, either:
 

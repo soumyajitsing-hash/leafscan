@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-22 — Ready for Vercel
+- **Done:** added `frontend/vercel.json` and a `NO_SERVER=1` build: the full installable app with the model in the browser. Camera, treatment advice, three languages and offline mode work.
+- **Left out:** heatmap, severity estimate and chatbot (they need the Python server).
+- **Setting to change on Vercel:** Root Directory = `frontend`.
+
+---
+
 ## 2026-12-22 — This repo brought up to date with the full project
 - **Problem:** this repo was made from an older copy of the project. It lacked the treatment files, `requirements.txt`, sample leaves, screenshots, the demo build and the latest app code, and the treatment files added on 2026-12-22 were rewritten drafts.
 - **Done:** all project files now match the full project, including the original treatment files in English, Hindi and Bengali (the drafts are replaced).
