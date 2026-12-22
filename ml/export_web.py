@@ -32,6 +32,8 @@ def test_set(classes):
             img = Image.open(f).convert("RGB").resize((224, 224), Image.BILINEAR)
             xs.append(np.asarray(img, dtype=np.float32))
             ys.append(i)
+    if not xs:
+        return None, np.array([])
     return np.stack(xs), np.array(ys)
 
 
@@ -52,6 +54,10 @@ def main():
     classes = json.loads((mdir / "metrics.json").read_text())["classes"]
     model = keras.models.load_model(mdir / "model.keras")
     x, y = test_set(classes)
+    have_data = len(y) > 0
+    if not have_data:  # e.g. a fresh copy without data/: check ONNX against Keras on random images instead
+        print("no test images in data/split/test: comparing outputs on random images instead of accuracy")
+        x = np.random.default_rng(0).uniform(0, 255, (8, 224, 224, 3)).astype(np.float32)
     model.predict(x[:2], verbose=0)  # the model must be called before export
 
     tmp = mdir / "web"
@@ -61,6 +67,16 @@ def main():
 
     ref = model.predict(x, batch_size=64, verbose=0)
     out = onnx_predict(fp32, x)
+    if not have_data:
+        print(f"max difference Keras vs ONNX: {np.abs(ref - out).max():.2e} "
+              f"| size {fp32.stat().st_size / 1e6:.1f} MB")
+        if args.quantize:
+            print("--quantize needs the test images; keeping fp32")
+        OUT.mkdir(parents=True, exist_ok=True)
+        shutil.copy(fp32, OUT / "model.onnx")
+        (OUT / "classes.json").write_text(json.dumps(classes))
+        print(f"wrote {OUT / 'model.onnx'}")
+        return
     acc_keras = (ref.argmax(1) == y).mean()
     acc_fp32 = (out.argmax(1) == y).mean()
     print(f"keras acc {acc_keras:.4f} | onnx fp32 acc {acc_fp32:.4f} "

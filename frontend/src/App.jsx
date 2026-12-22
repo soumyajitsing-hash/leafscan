@@ -2,13 +2,23 @@ import { useEffect, useRef, useState } from 'react'
 import { LANGS, cropName, strings } from './i18n.js'
 import { loadModel, predictOnDevice } from './ondevice.js'
 import Chat from './Chat.jsx'
+import { DEMO, asset } from './config.js'
 
 const pct = (x) => (x > 0 && x < 0.005 ? '<1%' : `${Math.round(x * 100)}%`)
-const saved = (k, d) => localStorage.getItem(k) || d
+const saved = (k, d) => { try { return localStorage.getItem(k) || d } catch { return d } }
+const store = (k, v) => { try { localStorage.setItem(k, v) } catch { /* storage blocked */ } }
+
+// sample leaves (PlantVillage test photos and one PlantDoc field photo, CC BY 4.0)
+const SAMPLES = [
+  { file: 'tomato_septoria.jpg', label: 'Tomato · Septoria' },
+  { file: 'potato_late_blight.jpg', label: 'Potato · Late blight' },
+  { file: 'tomato_healthy.jpg', label: 'Tomato · Healthy' },
+  { file: 'field_tomato_late_blight.jpg', label: 'Field photo · tomato late blight' },
+]
 
 export default function App() {
   const [lang, setLang] = useState(() => saved('lang', 'en'))
-  const [mode, setMode] = useState(() => saved('mode', 'auto')) // auto | device
+  const [mode, setMode] = useState(() => (DEMO ? 'device' : saved('mode', 'auto'))) // auto | device
   const [file, setFile] = useState(null)
   const [preview, setPreview] = useState(null)
   const [state, setState] = useState('idle') // idle | loading | done | error
@@ -20,8 +30,8 @@ export default function App() {
   const uploadRef = useRef(null)
   const t = strings(lang)
 
-  useEffect(() => { localStorage.setItem('lang', lang); document.documentElement.lang = lang }, [lang])
-  useEffect(() => { localStorage.setItem('mode', mode) }, [mode])
+  useEffect(() => { store('lang', lang); document.documentElement.lang = lang }, [lang])
+  useEffect(() => { if (!DEMO) store('mode', mode) }, [mode])
   useEffect(() => () => preview && URL.revokeObjectURL(preview), [preview])
 
   // get the on-device model ready in the background
@@ -32,7 +42,7 @@ export default function App() {
   // treatment text for the chosen language (cached by the service worker)
   useEffect(() => {
     if (treatments[lang]) return
-    fetch(`/data/treatments.${lang}.json`).then((r) => r.json())
+    fetch(asset(`data/treatments.${lang}.json`)).then((r) => r.json())
       .then((d) => setTreatments((x) => ({ ...x, [lang]: d }))).catch(() => {})
   }, [lang, treatments])
 
@@ -71,6 +81,14 @@ export default function App() {
     }
   }
 
+  async function trySample(s) {
+    const blob = await (await fetch(asset('samples/' + s.file))).blob()
+    const f = new File([blob], s.file, { type: blob.type || 'image/jpeg' })
+    setFile(f)
+    setPreview(URL.createObjectURL(f))
+    analyse(f)
+  }
+
   function reset() {
     window.speechSynthesis?.cancel()
     setFile(null)
@@ -84,7 +102,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <img src="/icon-192.png" alt="" className="logo" />
+        <img src={asset('icon-192.png')} alt="" className="logo" />
         <div className="title">
           <h1>LeafScan</h1>
           <p>{t.subtitle}</p>
@@ -97,12 +115,29 @@ export default function App() {
         </div>
       </header>
 
+      {DEMO && <p className="demo-note">{t.demoNote}</p>}
+
       <main>
         {state === 'idle' && (
           <section className="card intro">
             <h2>{t.introTitle}</h2>
             <p>{t.introText}</p>
             <p className="crops">{t.worksFor} <strong>{t.tomato}</strong> {t.and} <strong>{t.potato}</strong> {t.leaves}</p>
+          </section>
+        )}
+
+        {state === 'idle' && (
+          <section className="card samples">
+            <h3>{t.trySample}</h3>
+            <div className="sample-row">
+              {SAMPLES.map((s) => (
+                <button key={s.file} onClick={() => trySample(s)} aria-label={s.label}>
+                  <img src={asset('samples/' + s.file)} alt="" />
+                  <span>{s.label}</span>
+                </button>
+              ))}
+            </div>
+            <p className="muted">{t.sampleNote}</p>
           </section>
         )}
 
@@ -125,24 +160,30 @@ export default function App() {
         {state === 'done' && result && <Result r={result} t={t} lang={lang} tr={tr} />}
 
         <div className="actions">
-          <button className="btn primary" onClick={() => cameraRef.current.click()}>
-            {state === 'idle' ? t.takePhoto : t.scanAnother}
+          {!DEMO && (
+            <button className="btn primary" onClick={() => cameraRef.current.click()}>
+              {state === 'idle' ? t.takePhoto : t.scanAnother}
+            </button>
+          )}
+          <button className={`btn ${DEMO ? 'primary' : 'secondary'}`} onClick={() => uploadRef.current.click()}>
+            {DEMO ? t.uploadDemo : t.upload}
           </button>
-          <button className="btn secondary" onClick={() => uploadRef.current.click()}>{t.upload}</button>
           {state !== 'idle' && <button className="btn link" onClick={reset}>{t.startOver}</button>}
         </div>
         <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={pick} />
         <input ref={uploadRef} type="file" accept="image/*" hidden onChange={pick} />
 
         <div className="settings">
-          <span>{t.mode}:</span>
-          <div className="seg" role="group" aria-label={t.mode}>
+          {!DEMO && <span>{t.mode}:</span>}
+          {!DEMO && (
+            <div className="seg" role="group" aria-label={t.mode}>
             <button className={mode === 'auto' ? 'on' : ''} aria-pressed={mode === 'auto'} onClick={() => setMode('auto')}>{t.auto}</button>
             <button className={mode === 'device' ? 'on' : ''} aria-pressed={mode === 'device'} onClick={() => setMode('device')}
               disabled={offline === 'failed'}>{t.onDevice}</button>
           </div>
+          )}
           <span className={`dot ${offline}`}>
-            {offline === 'ready' ? t.offlineReady : offline === 'loading' ? t.offlineLoading : t.offlineFail}
+            {offline === 'ready' ? (DEMO ? t.modelReady : t.offlineReady) : offline === 'loading' ? t.offlineLoading : t.offlineFail}
           </span>
         </div>
       </main>
@@ -276,7 +317,7 @@ function Result({ r, t, lang, tr }) {
         <p className="muted">{t.confidence} {pct(r.confidence)}</p>
       </section>
 
-      {r.offline && <p className="offline-note">{t.offlineResult}</p>}
+      {r.offline && <p className="offline-note">{DEMO ? t.demoResult : t.offlineResult}</p>}
 
       {sev && !r.is_healthy && (
         <section className="card">
@@ -304,7 +345,7 @@ function Result({ r, t, lang, tr }) {
         </section>
       )}
 
-      <Chat r={r} t={t} lang={lang} />
+      {DEMO ? <p className="offline-note">{t.chatDemo}</p> : <Chat r={r} t={t} lang={lang} />}
 
       <section className="card">
         <h3>{t.others}</h3>

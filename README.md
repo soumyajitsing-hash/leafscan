@@ -43,7 +43,7 @@ Needs Python 3.11+ and Node 18+.
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install tensorflow pillow numpy scipy scikit-learn matplotlib fastapi uvicorn python-multipart anthropic
+.venv/bin/pip install -r requirements.txt
 ```
 
 Get the data (tomato + potato from PlantVillage, ~360 MB) and split it:

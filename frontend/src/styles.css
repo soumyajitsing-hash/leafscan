@@ -172,3 +172,18 @@ footer {
   background: var(--green); color: #fff; cursor: pointer;
 }
 .ask button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* demo build only */
+.demo-note {
+  max-width: 560px; margin: 0 auto 12px; padding: 10px 14px; font-size: 13px; line-height: 1.45;
+  background: #fff8e1; border: 1px solid #f0d58a; border-radius: 12px; color: #5d4a12;
+}
+.samples h3 { margin: 0 0 10px; font-size: 16px; }
+.sample-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sample-row button {
+  font: inherit; font-size: 12px; padding: 0 0 6px; border: 1px solid var(--line); border-radius: 12px;
+  background: #fff; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; gap: 4px; color: var(--text);
+}
+.sample-row img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.samples .muted { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+@media (max-width: 420px) { .sample-row { grid-template-columns: repeat(2, 1fr); } }

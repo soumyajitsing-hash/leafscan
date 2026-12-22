@@ -13,3 +13,4 @@ frontend/public/data/
 models/*/web/
 field_photos/*/
 models/*/field_*/predictions.csv
+frontend/dist-demo/

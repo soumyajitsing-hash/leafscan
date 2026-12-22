@@ -4,17 +4,18 @@
 
 ---
 
-## 2026-12-22 — Offline model added to git
-- **Problem:** `frontend/public/model/model.onnx` was ignored by git, so offline mode did not work in a fresh clone.
-- **Done:** exported `mobilenetv3_field` again and committed it (12 MB). On the 1,071 test photos it scores 91.8%, the same as the Keras model.
-- **Remember:** after retraining the app model, run `ml/export_web.py` and commit the new file, or phone and server will disagree.
+## 2026-12-22 — This repo brought up to date with the full project
+- **Problem:** this repo was made from an older copy of the project. It lacked the treatment files, `requirements.txt`, sample leaves, screenshots, the demo build and the latest app code, and the treatment files added on 2026-12-22 were rewritten drafts.
+- **Done:** all project files now match the full project, including the original treatment files in English, Hindi and Bengali (the drafts are replaced).
+- **Kept:** `frontend/public/model/model.onnx` stays in git, so offline mode works in a fresh clone. After retraining the app model, run `ml/export_web.py` and commit the new file, or phone and server will disagree.
 
 ---
 
-## 2026-12-22 — Treatment files restored in git
-- **Problem:** `data/` in `.gitignore` also matched `backend/data/`, so `treatments*.json` never reached GitHub and a fresh clone could not start.
-- **Done:** ignore rule is now `/data/` (dataset folder only). The original files were not available, so all 13 entries were **rewritten** in English, Hindi and Bengali.
-- **To check:** the new text is a draft (see `review_status` in each file). Someone must check it against an ICAR/KVK source, and a Hindi and a Bengali speaker must read the translations. If the original files turn up, compare them with these.
+## 2026-12-20 — Online demo page (no localhost needed)
+- **Done:** `npm run build:demo` makes a server-free copy of the app in `frontend/dist-demo/`. The model runs in the browser; four sample leaves can be tried with one tap; uploads work; Hindi and Bengali work.
+- **Left out of the demo:** heatmap, affected-area estimate and the AI assistant (they need the FastAPI server). The demo says so on screen.
+- **Note:** the demo host does not serve `.onnx` files, so the demo build packs the same model as base64 in `model/model.json`. Same answers as the normal app on all four samples.
+- Created as a private claude.ai page, "LeafScan demo".
 
 ---
 

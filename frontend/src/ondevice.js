@@ -2,12 +2,24 @@
 // Web, plus the same "not sure" checks as the server. Heatmap and severity
 // are server-only for now.
 import * as ort from 'onnxruntime-web/wasm'
+import { asset, DEMO } from './config.js'
+
+// The demo page is hosted where .onnx files are not served, so the demo build
+// ships the same model as base64 inside model/model.json (see scripts/demo-post.mjs).
+async function modelSource() {
+  if (!DEMO) return asset('model/model.onnx')
+  const { base64 } = await (await fetch(asset('model/model.json'))).json()
+  const bin = atob(base64)
+  const bytes = new Uint8Array(bin.length)
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
+  return bytes
+}
 
 const SIZE = 224
 const MIN_CONFIDENCE = 0.6 // same as backend/inference.py
 const MIN_PLANT_FRACTION = 0.1
 
-ort.env.wasm.wasmPaths = '/ort/' // served from public/ort, so it works offline
+ort.env.wasm.wasmPaths = asset('ort/') // served from public/ort, so it works offline
 ort.env.wasm.numThreads = 1
 
 let sessionPromise = null
@@ -16,8 +28,8 @@ let classes = null
 export function loadModel() {
   if (!sessionPromise) {
     sessionPromise = (async () => {
-      classes = await (await fetch('/model/classes.json')).json()
-      return ort.InferenceSession.create('/model/model.onnx', { executionProviders: ['wasm'] })
+      classes = await (await fetch(asset('model/classes.json'))).json()
+      return ort.InferenceSession.create(await modelSource(), { executionProviders: ['wasm'] })
     })()
     sessionPromise.catch(() => { sessionPromise = null })
   }
